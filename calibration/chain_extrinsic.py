@@ -24,8 +24,8 @@ FOLDER STRUCTURE (minimal)
     A number may be photographed by only 2 cameras; it only needs to link neighbours in the chain.
 
 RUN
-    python extrinsic.py
-    python extrinsic.py --cams iphone pixel --ref pixel
+    python chain_extrinsic.py
+    python chain_extrinsic.py --cams iphone pixel --ref pixel
     Options: --max-rms 1.5 --max-deg 2 --max-cm 3 --data <dir> --intr <dir> --out <file> --outdir <dir>
 
 CHECK (extrinsics/extrinsics.json)

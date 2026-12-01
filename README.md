@@ -15,7 +15,7 @@ keypoint smoothing, and keypoint-based camera synchronization.
 - Extrinsic camera calibration using either:
   - a board position visible to all cameras (`calibration/extrinsic.py`), or
   - linked camera pairs where the board does not need to be visible to every camera at once
-    (`calibration/3extrinsic.py`).
+    (`calibration/chain_extrinsic.py`).
 - 2D body-keypoint detection using RTMPose with the HALPE_26 skeleton.
 - Optional smoothing of detected keypoint tracks.
 - Frame-offset estimation and keypoint alignment using a visible movement cue.
@@ -29,7 +29,7 @@ posture/
 ├── calibration/
 │   ├── intrinsic.py             # Estimate intrinsics for each configured camera
 │   ├── extrinsic.py             # Extrinsics when all cameras share a board position
-│   ├── 3extrinsic.py            # Extrinsics through overlapping camera pairs
+│   ├── chain_extrinsic.py       # Extrinsics through overlapping camera pairs
 │   ├── calib_config.toml        # Board, camera, calibration, and path settings
 │   ├── Calib_scene.toml         # Pose2Sim camera calibration output/input
 │   ├── intrinsics/              # Per-camera intrinsic calibration JSON files
@@ -152,13 +152,13 @@ numbered image such as `1.jpg` or a numbered directory containing an image, such
 
 #### Cameras are linked by overlapping pairs
 
-Use `3extrinsic.py` when not all cameras can see the board at once, but overlapping pairs
+Use `chain_extrinsic.py` when not all cameras can see the board at once, but overlapping pairs
 can connect the cameras into one chain. A position number shared by two cameras means the
 board was stationary while those photos were taken.
 
 ```powershell
-python 3extrinsic.py
-python 3extrinsic.py --cams iphone pixel --ref pixel
+python chain_extrinsic.py
+python chain_extrinsic.py --cams iphone pixel --ref pixel
 ```
 
 The camera-pair links must form a connected path from the reference camera to every camera
@@ -291,7 +291,7 @@ overrides camera offsets in frames. At present, `sync2d.py` reads keypoints from
 - **Not enough valid intrinsic views:** add clear, sharp images with the board at varied
   positions and orientations; ensure at least the configured number pass detection.
 - **Extrinsic calibration cannot connect cameras:** for `extrinsic.py`, make the board
-  visible to all cameras at a shared numbered position. For `3extrinsic.py`, ensure
+  visible to all cameras at a shared numbered position. For `chain_extrinsic.py`, ensure
   overlapping camera-pair positions form one connected chain.
 - **Weak or ambiguous synchronization:** make the cue visible near the beginning of every
   camera video, inspect `sync_check.png`, and use `--set` only when the offset is known.
