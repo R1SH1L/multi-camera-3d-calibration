@@ -1,0 +1,172 @@
+{
+  "anchor": "elp",
+  "reference_frame": 2,
+  "not_linked": [],
+  "loops": [],
+  "cameras": {
+    "elp": {
+      "position_m": [
+        -0.9020380785997446,
+        0.6287827722322987,
+        -1.24578444597494
+      ]
+    },
+    "iphone": {
+      "chain_path": [
+        "elp",
+        "iphone"
+      ],
+      "pairs_used": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "pairs_dropped": [],
+      "rot_spread_deg": 0.344,
+      "trans_spread_m": 0.0081,
+      "position_m": [
+        -1.4377663634374829,
+        -0.3326422401859903,
+        0.4667242318293694
+      ],
+      "triangulation_check": {
+        "8": {
+          "corners": 12,
+          "reproj_px": 0.179,
+          "scale": 1.0015,
+          "dist_err_mm_mean": 0.25,
+          "dist_err_mm_max": 0.68
+        },
+        "9": {
+          "corners": 12,
+          "reproj_px": 0.418,
+          "scale": 1.002,
+          "dist_err_mm_mean": 0.35,
+          "dist_err_mm_max": 1.03
+        },
+        "10": {
+          "corners": 12,
+          "reproj_px": 0.161,
+          "scale": 1.0005,
+          "dist_err_mm_mean": 0.2,
+          "dist_err_mm_max": 0.79
+        },
+        "11": {
+          "corners": 12,
+          "reproj_px": 0.183,
+          "scale": 1.0,
+          "dist_err_mm_mean": 0.15,
+          "dist_err_mm_max": 0.51
+        },
+        "12": {
+          "corners": 12,
+          "reproj_px": 0.16,
+          "scale": 1.0006,
+          "dist_err_mm_mean": 0.21,
+          "dist_err_mm_max": 0.63
+        },
+        "13": {
+          "corners": 12,
+          "reproj_px": 0.324,
+          "scale": 1.0003,
+          "dist_err_mm_mean": 0.25,
+          "dist_err_mm_max": 0.7
+        },
+        "14": {
+          "corners": 12,
+          "reproj_px": 0.416,
+          "scale": 0.9969,
+          "dist_err_mm_mean": 0.42,
+          "dist_err_mm_max": 1.09
+        },
+        "15": {
+          "corners": 12,
+          "reproj_px": 0.394,
+          "scale": 0.999,
+          "dist_err_mm_mean": 0.22,
+          "dist_err_mm_max": 0.96
+        }
+      }
+    },
+    "pixel": {
+      "chain_path": [
+        "elp",
+        "pixel"
+      ],
+      "pairs_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pairs_dropped": [],
+      "rot_spread_deg": 0.932,
+      "trans_spread_m": 0.029,
+      "position_m": [
+        1.3075753558665224,
+        0.6944967978832957,
+        -1.609910663595124
+      ],
+      "triangulation_check": {
+        "1": {
+          "corners": 12,
+          "reproj_px": 0.101,
+          "scale": 1.0022,
+          "dist_err_mm_mean": 0.35,
+          "dist_err_mm_max": 1.06
+        },
+        "2": {
+          "corners": 12,
+          "reproj_px": 0.153,
+          "scale": 0.9997,
+          "dist_err_mm_mean": 0.14,
+          "dist_err_mm_max": 0.38
+        },
+        "3": {
+          "corners": 12,
+          "reproj_px": 0.13,
+          "scale": 1.0008,
+          "dist_err_mm_mean": 0.2,
+          "dist_err_mm_max": 0.56
+        },
+        "4": {
+          "corners": 12,
+          "reproj_px": 0.243,
+          "scale": 1.0003,
+          "dist_err_mm_mean": 0.14,
+          "dist_err_mm_max": 0.43
+        },
+        "5": {
+          "corners": 12,
+          "reproj_px": 1.091,
+          "scale": 0.9996,
+          "dist_err_mm_mean": 0.34,
+          "dist_err_mm_max": 1.2
+        },
+        "6": {
+          "corners": 12,
+          "reproj_px": 0.655,
+          "scale": 0.9989,
+          "dist_err_mm_mean": 0.23,
+          "dist_err_mm_max": 0.76
+        },
+        "7": {
+          "corners": 12,
+          "reproj_px": 0.119,
+          "scale": 1.0007,
+          "dist_err_mm_mean": 0.21,
+          "dist_err_mm_max": 0.64
+        }
+      }
+    }
+  },
+  "mean_board_reproj_px": 0.27
+}

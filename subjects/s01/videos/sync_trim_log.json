@@ -1,0 +1,35 @@
+{
+  "mode": "start",
+  "fps": 60,
+  "frames": 11760,
+  "duration_sec": 196.0,
+  "rotate": null,
+  "videos": [
+    {
+      "file": "C:\\Users\\RISHIL\\Documents\\posture\\subjects\\s01\\videos\\pixel.mp4",
+      "mark": 0,
+      "t_mark": 0.0,
+      "t_first": 0.0,
+      "t_last": 196.966667,
+      "src_fps": 59.878162281072846,
+      "frames": 11795,
+      "name": "pixel_",
+      "count": 11760,
+      "t0": 0.0,
+      "output": "C:\\Users\\RISHIL\\Documents\\posture\\subjects\\s01\\videos\\pixel_.mp4"
+    },
+    {
+      "file": "C:\\Users\\RISHIL\\Documents\\posture\\subjects\\s01\\videos\\iphone.mp4",
+      "mark": 0,
+      "t_mark": 0.0,
+      "t_first": 0.0,
+      "t_last": 196.966667,
+      "src_fps": 60.035536001353755,
+      "frames": 11826,
+      "name": "iphone_",
+      "count": 11760,
+      "t0": 0.0,
+      "output": "C:\\Users\\RISHIL\\Documents\\posture\\subjects\\s01\\videos\\iphone_.mp4"
+    }
+  ]
+}

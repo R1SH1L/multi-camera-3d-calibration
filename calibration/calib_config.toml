@@ -1,0 +1,79 @@
+# =============================================================================
+# calib_config.toml - single config for intrinsic.py and extrinsic.py
+# All paths are relative to this file's folder (posture/calibration).
+# Run:   python intrinsic.py     then     python extrinsic.py
+# =============================================================================
+
+[paths]
+data_dir       = "chain"                # data/<cam>/intrinsic  and  data/<cam>/extrinsic (read in place)
+intrinsics_dir = "intrinsics"          # output: <cam>.json
+extrinsics_dir = "extrinsics"          # output: extrinsics.json
+debug_dir      = "debug"               # output: corner overlays
+output_file    = "Calib_scene.toml"    # output: merged Pose2Sim calibration (read by the pipeline)
+
+# ChArUco board used for EXTRINSICS (and for intrinsics when pattern = "charuco").
+# MEASURE the printed board with calipers: the metric scale of the whole 3D result comes from here.
+[board]
+squares_x       = 5
+squares_y       = 4
+square_length_m = 0.06
+marker_length_m = 0.042
+dictionary      = "DICT_4X4_250"       # must match what you PRINTED
+legacy_pattern  = false                # try true if the board was printed with OpenCV < 4.6
+
+# Target used for INTRINSICS only
+[intrinsic_target]
+pattern                   = "charuco"  # "charuco" (uses [board]) or "checkerboard"
+checkerboard_inner_corners = [6, 5]    # only for checkerboard: inner corners (cols, rows)
+checkerboard_square_m      = 0.06     # only for checkerboard
+
+[detection]
+scale                 = 2.0            # upscale used only for detection (helps small / far boards)
+min_corners           = 5              # minimum ChArUco corners per photo; max is (squares_x-1)*(squares_y-1)
+charuco_min_markers   = 2              # neighbouring markers needed to accept a corner
+subpix_win            = 5              # half window -> 11x11 px
+max_subpix_shift_px   = 2.0            # undo refinement if it moved a corner more than this
+dedupe_marker_ids     = true           # an ID seen twice (second board in scene) -> keep the largest
+use_homography_filter = true           # drop corners that don't fit one planar board
+homography_thresh_px  = 4.0
+min_hull_area_frac    = 0.005          # intrinsics: corners' hull must cover >= this fraction of the image
+min_sharpness         = 0.0            # intrinsics: Laplacian variance in board box; 0 = off
+save_debug_images     = true
+
+[calibration]                          # intrinsics solver
+min_valid_frames  = 10
+distortion_model  = "standard"         # "standard" (k1,k2,[k3]) or "rational"; Pose2Sim keeps only k1,k2,p1,p2
+fix_tangent       = true
+fix_k3            = true
+fix_aspect_ratio  = true               # square pixels: fx == fy
+outlier_sigma     = 2.0                # drop views with err > mean + sigma*std ...
+outlier_min_factor = 1.5               # ... and > factor * median
+max_outlier_passes = 2
+
+# One block per camera. `name` = file/folder name on disk (data/<name>/..., intrinsics/<name>.json)
+# and the video name used by the pipeline. `label` is only for your reference. EDIT the labels.
+# resolution = [width, height] of the POSTURE VIDEOS as they are DISPLAYED (portrait phone video = [1080, 1920]);
+# photos of another size are skipped. Intrinsic / extrinsic photos must have the same orientation.
+[[cameras]]
+name = "pixel"
+label = "front"
+resolution = [1080, 1920]              # portrait (your intrinsic snapshots are 1080x1920)
+
+[[cameras]]
+name = "iphone"
+label = "left"
+resolution = [1080, 1920]              # portrait (your intrinsic snapshots are 1080x1920)
+
+[[cameras]]
+name = "elp"
+label = "right"
+resolution = [1200, 1920]              # your elp snapshots are 1200x1920 - confirm the elp VIDEO has the same size
+
+[extrinsics]
+anchor_camera       = "elp"          # its pose in the world-set board defines the world frame
+reference_frame     = "auto"           # "auto" = best position seen by all cameras, or a number (folder/file number)
+min_pairs           = 1                # min board positions where a camera is seen together with the anchor
+max_reproj_px       = 1.5              # reject a board pose worse than this
+outlier_rot_deg     = 2.0              # reject a position whose camera pose disagrees (needs >= 3 positions)
+outlier_trans_m     = 0.03
+world_rotation_deg  = [0.0, 0.0, 0.0]  # rotate world axes (rx, ry, rz) if needed

@@ -1,0 +1,49 @@
+# =============================================================================
+# config.toml - single config for the posture pipeline (pipeline/*.py)
+# Calibration has its own config: calibration/calib_config.toml
+# =============================================================================
+
+[project]
+cameras     = ["elp"]   # raw/<name>.mp4 ;["iphone", "pixel"]; alphabetical = camera order in Calib_scene.toml
+fps         = 60
+calibration = "calibration/Calib_scene.toml"
+
+[pose2d]
+videos_dir      = "videos"   # subjects/<id>/<videos_dir>/<cam>.mp4 = your manually synced videos
+det_frequency   = 4          # person detector runs every N frames (speed); 1 = every frame
+save_video      = true       # write a 2D skeleton video per camera
+video_scale     = 0.5        # size of that video (1 = full resolution)
+draw_min_conf   = 0.3        # keypoints below this confidence are not drawn
+
+[sync]
+crf               = 18              # x264 quality of the synced videos (lower = better, bigger files)
+preview_seconds   = 15              # default span of the contact sheet
+preview_step      = 12              # default: every 12th frame (0.2 s)
+preview_cols      = 10
+preview_thumb_h   = 240             # thumbnail height in px
+
+[pose2sim]                          # used by run_pose2sim.py (Stage 3)
+pose_model                    = "HALPE_26"
+mode                          = "performance"
+device                        = "CUDA"
+use_augmentation              = false
+reestim_error_threshold_px    = 20
+min_cameras_for_triangulation = 2
+interp_if_blanks_less_than    = 5
+filter_type                   = "butterworth"
+butterworth_order             = 4
+butterworth_cutoff_hz         = 6
+
+[posture]                           # used by metrics.py / render.py (Stages 4-5)
+trim_seconds = 2.0                  # dropped at both ends of every hold
+noise_k      = 3.0                  # flag if change from the subject's own "good" baseline
+                                    # > max(min_delta, noise_k * noise of the repeated good holds)
+
+# STARTING VALUES - tune in Stage 4 once we see real metrics.
+[posture.flags]
+shoulder_tilt_deg   = { min_delta = 2.0, message = "Shoulder imbalance detected" }
+shoulder_height_cm  = { min_delta = 1.5, message = "Shoulder imbalance detected" }
+head_forward_cm     = { min_delta = 2.0, message = "Forward head detected" }
+pelvic_tilt_deg     = { min_delta = 3.0, message = "Pelvic tilt detected" }
+trunk_lean_deg      = { min_delta = 2.0, message = "Trunk lean detected" }
+

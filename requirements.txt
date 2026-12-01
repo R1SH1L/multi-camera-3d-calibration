@@ -1,0 +1,29 @@
+# =============================================================================
+# requirements.txt - whole posture project (calibration now, pipeline later)
+# Python 3.10 - 3.12 recommended (Pose2Sim supports these).
+#
+# INSTALL ORDER MATTERS (see the steps in the reply / README):
+#   1) python -m venv .venv  &&  .venv\Scripts\activate      (Windows)
+#   2) python -m pip install -U pip
+#   3) pip install -r requirements.txt
+#   4) pip uninstall -y opencv-python opencv-python-headless opencv-contrib-python onnxruntime onnxruntime-gpu
+#   5) pip install opencv-contrib-python onnxruntime-gpu
+#      (pip then prints a red 'rtmlib requires onnxruntime / opencv-python' message: harmless, ignore it)
+#   6) python check_env.py                                                   <- must print no FAIL
+# Also install FFmpeg (system program, not pip) and put it on PATH: https://ffmpeg.org/download.html
+# =============================================================================
+
+# --- core numerics / data
+numpy
+scipy>=1.6            # Rotation.mean (extrinsic.py), filtering
+pandas
+matplotlib            # per-segment metric plots
+toml                  # reads/writes Pose2Sim .toml (tomllib is used first on Python >= 3.11)
+
+# --- computer vision.  ArUco/ChArUco needs the CONTRIB build and OpenCV >= 4.7
+opencv-contrib-python>=4.7
+
+# --- pose estimation + triangulation (RTMPose runs through rtmlib / onnxruntime)
+pose2sim
+rtmlib
+onnxruntime-gpu       # GPU (CUDA). No NVIDIA GPU? use  onnxruntime  instead and set device = "CPU" in config.toml
